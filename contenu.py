@@ -1,132 +1,328 @@
 """
-TOUT LE CONTENU DU SITE SE MODIFIE ICI.
+TOUT LE CONTENU DU SITE SE MODIFIE ICI (français et anglais).
 Pas besoin de toucher au HTML : changez les textes, sauvegardez, relancez.
+
+ICÔNES : chaque service, compétence ou atout a un nom d'icône (ex. "shield").
+Les noms disponibles sont listés dans icones.py (globe, phone, code, server, db, cloud, shield, lock,
+key, bug, eye, network, wifi, terminal, layers, cog, user, life, chart, rocket, refresh...).
+Changez simplement le nom pour changer l'icône, ou ajoutez la vôtre dans icones.py.
 """
 
 PROFIL = {
     "nom": "MWALI IDONGE Jacob",
     "prenom": "Jacob",
     "initiales": "MJ",
-    "titre": "Ingénieur civil en génie informatique",
-    "ecole": "Faculté polytechnique",
     "ville": "Kinshasa, RD Congo",
     "email": "jacobidonge243@gmail.com",
     "tel": "+243813417315",
     "tel_affiche": "+243 813 417 315",
-    "disponible": True,  # affiche le badge « Disponible pour de nouveaux projets »
+    "disponible": True,
     # Mettez vos vrais liens (laissez "" pour masquer le bouton)
-    "github": "",
+    "github": "https://github.com/Jacobidonge",
     "linkedin": "",
     "facebook": "",
-    "site_url": "https://jacob-idonge.onrender.com",  # votre adresse finale, ex. https://jacob-idonge.onrender.com
+    # Votre adresse finale, ex. https://jacob-idonge.onrender.com
+    "site_url": "https://jacob-idonge.onrender.com",
+    # Clé gratuite pour recevoir les messages du formulaire par e-mail (voir README, étape « Formulaire »)
+    "web3forms_key": "",
 }
 
-ACCROCHE_TITRE = "J'ai une idée ?"
-ACCROCHE_SUITE = "Je la transforme en application qui marche."
-ACCROCHE_TEXTE = (
-    "Ingénieur civil en génie informatique, je conçois et je livre des sites web, "
-    "des applications Android et iOS et les serveurs qui les font tourner. "
-    "Du premier croquis jusqu'à la mise en ligne, vous avez un seul interlocuteur."
-)
+# Technologies qui défilent sous l'accueil
+MARQUEE = ["Python", "Flask", "Django", "FastAPI", "JavaScript", "TypeScript", "React", "Next.js", "Node.js",
+           "Kotlin", "Swift", "Flutter", "PostgreSQL", "MongoDB", "Firebase", "Docker", "Git",
+           "Linux", "TCP/IP", "OWASP", "Wireshark", "Nmap"]
 
-# Mots qui défilent sous le nom (effet machine à écrire)
-ROLES = [
-    "Développeur Full Stack",
-    "Développeur Android et iOS",
-    "Créateur d'applications web",
-    "Ingénieur en génie informatique",
-]
-
-CHIFFRES = [
-    ("3", "plateformes maîtrisées : Web, Android, iOS"),
-    ("1", "interlocuteur du design à la mise en ligne"),
-    ("24 h", "pour une première réponse à votre message"),
-]
-
-A_PROPOS = [
-    "Je m'appelle Jacob. Ingénieur civil en génie informatique formé à la Faculté polytechnique, "
-    "je construis des produits numériques complets : l'écran que l'on touche, le serveur qui répond "
-    "et la base de données qui garde tout en ordre.",
-    "Ma formation d'ingénieur me donne une méthode : comprendre le vrai besoin, choisir la solution la "
-    "plus simple qui tient dans la durée, puis la livrer proprement. Pas de jargon inutile, pas de "
-    "surprise à la fin.",
-    "Je travaille depuis Kinshasa avec des clients et des équipes partout où il y a une connexion. "
-    "Je pense mobile d'abord, parce que c'est ainsi que vos utilisateurs vous trouveront.",
-]
-
-ATOUTS = [
-    ("Vision d'ingénieur", "Architecture solide, code propre et pensé pour évoluer."),
-    ("Un seul interlocuteur", "Web, mobile et serveur : personne d'autre à coordonner."),
-    ("Livré en ligne", "Votre produit est déployé, testé et utilisable le jour J."),
-    ("Suivi après livraison", "Corrections, évolutions et conseils : je reste joignable."),
-]
-
-SERVICES = [
-    ("globe", "Sites et applications web",
-     "Vitrine, plateforme de gestion, tableau de bord ou boutique : rapide, sécurisé, beau sur tous les écrans."),
-    ("phone", "Applications mobiles Android et iOS",
-     "Applications natives ou multiplateformes, fluides, avec notifications et mode hors connexion."),
-    ("server", "API et bases de données",
-     "Un serveur fiable qui relie vos applications, authentifie vos utilisateurs et protège vos données."),
-    ("rocket", "Mise en ligne et maintenance",
-     "Hébergement, nom de domaine, HTTPS, sauvegardes et mises à jour : tout fonctionne sans que vous y pensiez."),
-]
-
-# Remplissez uniquement ce que vous maîtrisez : supprimez le reste.
-COMPETENCES = [
-    ("Web (front-end)", "layout",
-     ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React", "Next.js", "Tailwind CSS", "Responsive design"]),
-    ("Web (back-end)", "server",
-     ["Python", "Flask", "Django", "FastAPI", "Node.js", "Express", "API REST", "Authentification JWT"]),
-    ("Mobile", "phone",
-     ["Android (Kotlin)", "Jetpack Compose", "iOS (Swift)", "SwiftUI", "Flutter (Dart)", "React Native",
-      "Publication Play Store et App Store"]),
-    ("Bases de données", "db",
-     ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "Redis", "Modélisation de données"]),
-    ("DevOps et outils", "cloud",
-     ["Git et GitHub", "Docker", "CI/CD", "Linux", "Nginx", "Render, Railway, Vercel", "HTTPS et sécurité"]),
-    ("Ingénierie", "cog",
-     ["Algorithmique", "Programmation orientée objet", "Architecture logicielle", "UML et conception",
-      "Réseaux informatiques", "Tests et qualité", "Méthode Agile"]),
-]
-
-QUALITES = ["Résolution de problèmes", "Autonomie", "Communication claire", "Esprit d'équipe",
-            "Rigueur", "Curiosité technique", "Respect des délais"]
-
-# Les projets marqués "concept" affichent un badge « Projet type » : ils montrent ce que je sais
-# construire. Remplacez-les par vos vraies réalisations (nom, texte, tech, lien) dès que possible.
+# Projets : remplacez par vos vraies réalisations.
+#  - "image": chemin dans /static (ex. "projets/monapp.png"). Sans image, le projet s'affiche en simple fiche texte.
+#  - "format": "web" ou "mobile" (forme du cadre)
+#  - "statut": "live" (en ligne), "done" (réalisé, non public) ou "concept" (« Projet type » : un exemple, pas une réalisation livrée)
+#  - "lien": adresse du site/app en ligne ; "code": dépôt GitHub (laissez "" pour masquer)
 PROJETS = [
-    {"nom": "Ce portfolio", "concept": False, "icone": "sun",
-     "texte": "Site responsive en Python et Flask, mode clair et sombre, SEO et partage WhatsApp, déployé en ligne.",
-     "tech": ["Python", "Flask", "CSS", "JavaScript"], "lien": "#accueil"},
-    {"nom": "Application de gestion de commerce", "concept": True, "icone": "cart",
-     "texte": "Stock, ventes et rapports dans la poche du commerçant, utilisable même sans connexion.",
-     "tech": ["Kotlin", "Swift", "Firebase"], "lien": ""},
-    {"nom": "Plateforme de gestion scolaire", "concept": True, "icone": "cap",
-     "texte": "Inscriptions, notes, bulletins et communication avec les parents, sur web et mobile.",
-     "tech": ["React", "Django", "PostgreSQL"], "lien": ""},
-    {"nom": "Paiement mobile intégré", "concept": True, "icone": "wallet",
-     "texte": "Encaissement par mobile money dans une application, avec reçus et suivi des transactions.",
-     "tech": ["API REST", "Flask", "Sécurité"], "lien": ""},
+    {"id": "uniadmin", "image": "", "format": "web", "statut": "done",
+     "lien": "", "code": "", "tech": ["React", "Node.js", "PostgreSQL"],
+     "fr": {"nom": "UniAdmin", "type": "Plateforme de gestion universitaire",
+            "texte": "Plateforme complète qui gère l'inscription des étudiants, les relevés de cotes, les résultats académiques, l'emploi du temps et les cours, avec des tableaux de bord interactifs pour l'administration et les enseignants."},
+     "en": {"nom": "UniAdmin", "type": "University management platform",
+            "texte": "A complete platform handling student enrolment, grade reports, academic results, timetables and courses, with interactive dashboards for administrators and teachers."}},
+    {"id": "winshasa", "image": "", "format": "web", "statut": "done",
+     "lien": "", "code": "", "tech": ["Angular", "Temps réel"],
+     "fr": {"nom": "WINSHASA", "type": "Application web de terrain pour ingénieurs réseau",
+            "texte": "Interface Angular qui permet aux ingénieurs réseau d'envoyer des photos en temps réel, de consulter leurs tâches quotidiennes et de contacter les fournisseurs."},
+     "en": {"nom": "WINSHASA", "type": "Field web app for network engineers",
+            "texte": "An Angular interface that lets network engineers send photos in real time, check their daily tasks and contact suppliers."}},
+    {"id": "portfolio", "image": "projets/portfolio.jpg", "format": "web", "statut": "live",
+     "lien": "", "code": "https://github.com/Jacobidonge/portfolio",
+     "tech": ["Python", "Flask", "CSS", "JavaScript"],
+     "fr": {"nom": "Ce portfolio", "type": "Site web bilingue",
+            "texte": "Site vitrine en Python et Flask : mode clair et sombre, version française et anglaise, CV en PDF généré automatiquement, formulaire de contact par e-mail. Déployé en ligne et mis à jour à chaque envoi de code."},
+     "en": {"nom": "This portfolio", "type": "Bilingual website",
+            "texte": "Showcase site built with Python and Flask: light and dark modes, French and English versions, an automatically generated PDF résumé and an email contact form. Deployed online and updated on every code push."}},
+    {"id": "commerce", "image": "", "format": "mobile", "statut": "concept",
+     "lien": "", "code": "", "tech": ["Kotlin", "Swift", "Firebase"],
+     "fr": {"nom": "Gestion de commerce", "type": "Application Android et iOS",
+            "texte": "Stock, ventes et rapports dans la poche du commerçant, utilisable même sans connexion et synchronisé dès que le réseau revient."},
+     "en": {"nom": "Shop management", "type": "Android and iOS app",
+            "texte": "Stock, sales and reports in the shopkeeper's pocket, usable offline and synced as soon as the network is back."}},
+    {"id": "paiement", "image": "", "format": "web", "statut": "concept",
+     "lien": "", "code": "", "tech": ["API REST", "Flask", "Sécurité"],
+     "fr": {"nom": "Paiement mobile intégré", "type": "API et tableau de bord",
+            "texte": "Encaissement par mobile money dans une application, avec reçus, suivi des transactions et notifications."},
+     "en": {"nom": "Integrated mobile payment", "type": "API and dashboard",
+            "texte": "Mobile money collection inside an app, with receipts, transaction tracking and notifications."}},
 ]
 
-PROCESSUS = [
-    ("Écoute", "On clarifie votre besoin, vos utilisateurs et vos priorités."),
-    ("Conception", "Maquettes et architecture validées avant d'écrire le code."),
-    ("Développement", "Livraisons régulières : vous voyez le produit avancer."),
-    ("Mise en ligne", "Tests, déploiement et formation pour démarrer sereinement."),
-    ("Suivi", "Maintenance et évolutions, tant que votre projet vit."),
-]
-
-# (période, titre, lieu, texte, points)
-EXPERIENCES = [
-    ("Aujourd'hui", "Développeur Full Stack Web et Mobile", "Indépendant, Kinshasa",
-     "Conception et livraison de bout en bout d'applications pour des clients et des projets personnels.",
-     ["Interfaces web et mobiles modernes", "API et bases de données sécurisées",
-      "Déploiement en ligne et maintenance"]),
-    ("Formation", "Ingénieur civil en génie informatique", "Faculté polytechnique, Kinshasa",
-     "Formation d'ingénieur complète : génie logiciel, algorithmique, réseaux, bases de données et conception de systèmes.",
-     ["Génie logiciel et architecture", "Réseaux et systèmes", "Gestion de projet et rigueur d'ingénieur"]),
-]
-
-LANGUES = ["Français (courant)", "Anglais (technique)", "Lingala (courant)"]
+CONTENU = {
+# ======================================================================= FRANÇAIS
+"fr": {
+    "titre": "Ingénieur civil en génie informatique",
+    "ecole": "Faculté polytechnique",
+    "ui": {
+        "html_lang": "fr",
+        "title": "MWALI IDONGE Jacob | Développeur Full Stack, Réseaux et Cybersécurité à Kinshasa",
+        "desc": "Ingénieur civil en génie informatique à Kinshasa. Je conçois et je livre des sites web, des applications Android et iOS, des API sécurisées et des infrastructures réseau.",
+        "og_desc": "Vos idées, en applications qui marchent et qui résistent. Web, Android, iOS, réseaux et cybersécurité. Basé à Kinshasa.",
+        "skip": "Aller au contenu",
+        "nav_home": "Accueil", "nav_about": "À propos", "nav_skills": "Compétences et projets",
+        "nav_exp": "Expériences", "nav_contact": "Contact",
+        "menu_open": "Ouvrir le menu", "menu_close": "Fermer le menu",
+        "theme": "Basculer entre mode clair et mode sombre", "lang_switch": "Switch to English",
+        "hero_eyebrow": "Ingénieur civil en génie informatique · Kinshasa",
+        "hero_a": "Vos idées, en applications", "hero_em": "qui marchent.",
+        "hero_roles": "Développeur full stack · Réseaux · Cybersécurité",
+        "hero_text": "Je conçois et je livre des sites web, des applications Android et iOS, et les serveurs qui les font tourner, avec le réseau et la sécurité qui vont avec. Du premier croquis jusqu'à la mise en ligne, vous n'avez qu'un seul interlocuteur.",
+        "cta_primary": "Discutons de votre projet", "cta_cv": "Télécharger mon CV",
+        "available": "Disponible pour de nouveaux projets", "local_time": "Kinshasa",
+        "wa_msg": "Bonjour Jacob, j'ai vu votre portfolio et j'ai un projet.",
+        "about_label": "À propos", "about_h2": ("Un ingénieur qui parle votre langue,", "et celle des machines."),
+        "services_label": "Ce que je fais",
+        "skills_label": "Compétences", "skills_h2": ("Une seule personne,", "toute la chaîne technique."),
+        "filters": [["all", "Tout"], ["dev", "Développement"], ["secu", "Sécurité et réseaux"], ["ops", "Données et déploiement"]],
+        "qualities_label": "Qualités",
+        "sec_label": "Sécurité et réseaux", "sec_h2": ("Du réseau à l'application,", "protégé de bout en bout."),
+        "sec_text": "Une application n'est utile que si elle est disponible et digne de confiance. Je pense la sécurité et le réseau dès la conception, pas après coup.",
+        "flow_label": "Le trajet d'une requête", "flow_note": "Chaque couche protège la suivante.",
+        "projects_label": "Projets", "projects_h2": ("Ce que je construis", "pour vous."),
+        "tag_live": "En ligne", "tag_done": "Réalisé", "tag_concept": "Projet type", "view_site": "Voir le site", "view_code": "Voir le code",
+        "process_label": "Méthode", "process_h2": ("Comment on travaille", "ensemble."),
+        "exp_label": "Parcours", "exp_h2": ("Expériences", "et formation."), "langs_label": "Langues",
+        "contact_label": "Contact", "contact_h2": ("Votre projet commence", "par un message."),
+        "contact_text": "Décrivez-moi votre idée en quelques lignes. Je vous réponds avec des pistes concrètes, sans engagement.",
+        "whatsapp": "WhatsApp", "email": "E-mail", "call": "Appel", "based": "Basé à",
+        "save_contact": "Enregistrer mon contact", "copy_email": "Copier l'e-mail", "copied": "Copié !",
+        "form_title": "Écrivez-moi", "f_name": "Votre nom", "f_name_ph": "Ex. Marie Kabongo",
+        "f_email": "Votre e-mail", "f_email_ph": "vous@exemple.com", "f_type": "Type de projet",
+        "types": ["Site web", "Application mobile", "Application web", "API / serveur", "Réseau / infrastructure", "Audit de sécurité", "Autre"],
+        "f_msg": "Votre message", "f_msg_ph": "Décrivez votre idée en quelques lignes…",
+        "send": "Envoyer le message", "send_wa": "Écrire sur WhatsApp",
+        "err_fields": "Merci de renseigner votre nom, un e-mail valide et votre message.",
+        "sending": "Envoi en cours…", "sent_ok": "Merci ! Votre message est bien parti. Je vous réponds très vite.",
+        "sent_err": "L'envoi a échoué. Écrivez-moi directement par WhatsApp ou par e-mail.",
+        "mail_opening": "Ouverture de votre messagerie…", "wa_opening": "Ouverture de WhatsApp…",
+        "wa_intro": "Bonjour Jacob, je suis {nom}. Projet : {type}.",
+        "rights": "Tous droits réservés", "back_top": "Haut de page",
+        "cv_file": "/cv.pdf",
+    },
+    "a_propos": [
+        "Je m'appelle Jacob. Ingénieur civil en génie informatique formé à la Faculté polytechnique, je construis des produits numériques complets : l'écran que l'on touche, le serveur qui répond, le réseau qui relie le tout et la sécurité qui protège vos données.",
+        "Ma formation d'ingénieur me donne une méthode : comprendre le vrai besoin, choisir la solution la plus simple qui tient dans la durée, puis la livrer proprement. Pas de jargon inutile, pas de mauvaise surprise à la fin.",
+        "Je travaille depuis Kinshasa avec des clients et des équipes partout où il y a une connexion. Je pense mobile d'abord, parce que c'est ainsi que vos utilisateurs vous trouveront.",
+    ],
+    # Icônes autour de la photo (icône, libellé)
+    "orbite": [("globe", "Web"), ("android", "Android"), ("apple", "iOS"), ("network", "Réseau"), ("shield", "Cybersécurité")],
+    "citation": "Un produit simple à utiliser est presque toujours le fruit d'un travail compliqué en coulisses.",
+    # (icône, titre, texte)
+    "atouts": [
+        ("layers", "Vision d'ingénieur", "Architecture solide, code propre et pensé pour évoluer."),
+        ("user", "Un seul interlocuteur", "Web, mobile, réseau et sécurité : personne d'autre à coordonner."),
+        ("rocket", "Livré en ligne", "Votre produit est déployé, testé et utilisable le jour J."),
+        ("life", "Suivi après livraison", "Corrections, évolutions et conseils : je reste joignable."),
+    ],
+    # (icône, titre, texte)
+    "services": [
+        ("globe", "Sites et applications web", "Vitrine, plateforme de gestion, tableau de bord ou boutique : rapide, sécurisé, beau sur tous les écrans."),
+        ("phone", "Applications Android et iOS", "Applications natives ou multiplateformes, fluides, avec notifications et mode hors connexion."),
+        ("server", "API et bases de données", "Un serveur fiable qui relie vos applications, authentifie vos utilisateurs et protège vos données."),
+        ("shield", "Cybersécurité", "Sécurisation d'applications et d'API, tests d'intrusion de base, durcissement des serveurs et bonnes pratiques pour vos équipes."),
+        ("network", "Réseaux informatiques", "Conception et configuration de réseaux locaux, adressage, routage, VLAN, pare-feu et VPN pour une entreprise ou une école."),
+        ("rocket", "Mise en ligne et maintenance", "Hébergement, nom de domaine, HTTPS, sauvegardes et mises à jour : tout fonctionne sans que vous y pensiez."),
+    ],
+    # (catégorie du filtre : dev / secu / ops, icône, titre, compétences)
+    "competences": [
+        ("dev", "layout", "Web, interface", ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React", "Angular", "Next.js", "Tailwind CSS", "Design responsive"]),
+        ("dev", "code", "Web, serveur", ["Python", "Flask", "Django", "FastAPI", "Node.js", "NestJS", "Express", "API REST", "Authentification JWT"]),
+        ("dev", "phone", "Mobile", ["Android (Kotlin)", "Jetpack Compose", "iOS (Swift)", "SwiftUI", "Flutter (Dart)", "React Native", "Publication Play Store et App Store"]),
+        ("secu", "shield", "Cybersécurité", ["OWASP Top 10", "Chiffrement, TLS et HTTPS", "Authentification JWT et OAuth2", "Sécurisation d'API", "Hachage des mots de passe", "Tests d'intrusion (bases)", "Kali Linux, Nmap, Burp Suite", "Sauvegardes et reprise d'activité"]),
+        ("secu", "network", "Réseaux", ["Modèles OSI et TCP/IP", "Adressage IP et sous-réseaux", "Routage et commutation", "VLAN", "DNS, DHCP et NAT", "Pare-feu et VPN", "Wireshark", "Cisco Packet Tracer"]),
+        ("ops", "db", "Données", ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "Redis", "Conception de bases relationnelles"]),
+        ("ops", "cloud", "Mise en ligne", ["Git et GitHub", "Docker", "Postman", "VS Code", "CI/CD", "Linux", "Nginx", "Render, Railway, Vercel", "Supervision et journaux"]),
+        ("ops", "cog", "Ingénierie", ["Résolution de problèmes complexes", "Algorithmique", "Programmation orientée objet", "Conception et architecture logicielle", "UML", "Tests et qualité", "Méthode Agile"]),
+    ],
+    "qualites": ["Résolution de problèmes", "Autonomie", "Communication claire", "Esprit d'équipe", "Rigueur", "Curiosité technique", "Respect des délais"],
+    "securite": {
+        # (icône, titre, sous-titre) : le schéma animé du trajet d'une requête
+        "flux": [
+            ("phone", "Client", "Navigateur ou application mobile"),
+            ("lock", "HTTPS / TLS", "Transport chiffré"),
+            ("shield", "Pare-feu", "Filtrage et limitation du débit"),
+            ("key", "API", "Authentification et rôles"),
+            ("db", "Données", "Chiffrées et sauvegardées"),
+        ],
+        # (icône, titre, texte)
+        "pratiques": [
+            ("key", "Accès maîtrisés", "Authentification solide, rôles et permissions, sessions qui expirent."),
+            ("lock", "Données protégées", "Chiffrement en transit et au repos, mots de passe hachés, secrets hors du code."),
+            ("network", "Réseau segmenté", "Zones séparées, VLAN, règles de pare-feu strictes et accès distants par VPN."),
+            ("eye", "Surveillance", "Journaux, alertes et sauvegardes testées, pour réagir avant que l'utilisateur ne s'en aperçoive."),
+        ],
+    },
+    "processus": [
+        ("Écoute", "On clarifie votre besoin, vos utilisateurs et vos priorités."),
+        ("Conception", "Maquettes et architecture validées avant d'écrire le code."),
+        ("Développement", "Livraisons régulières : vous voyez le produit avancer."),
+        ("Mise en ligne", "Tests, déploiement et prise en main pour démarrer sereinement."),
+        ("Suivi", "Maintenance et évolutions, tant que votre projet vit."),
+    ],
+    # (période, intitulé, lieu, texte, points)
+    "experiences": [
+        ("2024-2025", "Développeur Full Stack", "UniAdmin",
+         "Conception et développement d'une plateforme complète de gestion universitaire : inscription des étudiants, relevés de cotes, résultats académiques, emploi du temps et gestion des cours.",
+         ["React, Node.js et PostgreSQL", "Tableaux de bord interactifs pour l'administration et les enseignants"]),
+        ("2023-2024", "Développeur front-end", "WINSHASA",
+         "Conception d'une interface Angular permettant aux ingénieurs réseau d'envoyer des photos en temps réel, de consulter leurs tâches quotidiennes et de contacter les fournisseurs.",
+         ["Angular et temps réel", "Un outil de terrain pensé pour les ingénieurs réseau"]),
+        ("2024-2025", "Diplôme de Licence en Génie électrique et informatique", "Université de Kinshasa",
+         "Formation d'ingénieur : génie logiciel, algorithmique, réseaux, sécurité, bases de données et conception de systèmes.",
+         ["Génie logiciel et architecture", "Réseaux et sécurité des systèmes"]),
+        ("2023", "Certificat de formation complète pour devenir full stack", "Udemy, en ligne",
+         "Parcours complet de développement web, mobile et frameworks.",
+         ["Développement web, mobile et frameworks"]),
+    ],
+    "langues": ["Français", "Anglais", "Lingala", "Swahili"],
+    "cv": {"profil": "Profil", "contact": "Contact", "competences": "Compétences", "langues": "Langues",
+           "experiences": "Expériences et formation", "projets": "Projets",
+           "resume": "Développeur full stack expérimenté, avec 4 ans d'expertise dans la conception et l'optimisation d'applications web et mobiles évolutives. Spécialisé dans les technologies modernes (React, Angular, Node.js, Python), avec de solides bases en réseaux informatiques et en cybersécurité. Passionné par les méthodologies Agile, j'ai contribué à des projets collaboratifs en assurant un code propre, des tests rigoureux et des livraisons en temps réel."},
+},
+# ======================================================================= ENGLISH
+"en": {
+    "titre": "Civil engineer in computer engineering",
+    "ecole": "Polytechnic Faculty",
+    "ui": {
+        "html_lang": "en",
+        "title": "MWALI IDONGE Jacob | Full Stack, Network and Cybersecurity Engineer in Kinshasa",
+        "desc": "Civil engineer in computer engineering based in Kinshasa. I design and deliver websites, Android and iOS apps, secure APIs and network infrastructure.",
+        "og_desc": "Your ideas, as apps that work and hold up. Web, Android, iOS, networking and cybersecurity. Based in Kinshasa.",
+        "skip": "Skip to content",
+        "nav_home": "Home", "nav_about": "About", "nav_skills": "Skills & projects",
+        "nav_exp": "Experience", "nav_contact": "Contact",
+        "menu_open": "Open menu", "menu_close": "Close menu",
+        "theme": "Switch between light and dark mode", "lang_switch": "Passer en français",
+        "hero_eyebrow": "Civil engineer in computer engineering · Kinshasa",
+        "hero_a": "Your ideas, as apps", "hero_em": "that work.",
+        "hero_roles": "Full stack developer · Networking · Cybersecurity",
+        "hero_text": "I design and deliver websites, Android and iOS apps and the servers that power them, with the network and the security that go with them. From the first sketch to going live, you deal with one person only.",
+        "cta_primary": "Let's talk about your project", "cta_cv": "Download my résumé",
+        "available": "Available for new projects", "local_time": "Kinshasa",
+        "wa_msg": "Hello Jacob, I saw your portfolio and I have a project.",
+        "about_label": "About", "about_h2": ("An engineer who speaks your language,", "and the machines'."),
+        "services_label": "What I do",
+        "skills_label": "Skills", "skills_h2": ("One person,", "the whole technical chain."),
+        "filters": [["all", "All"], ["dev", "Development"], ["secu", "Security & networks"], ["ops", "Data & deployment"]],
+        "qualities_label": "Strengths",
+        "sec_label": "Security and networks", "sec_h2": ("From the network to the app,", "protected end to end."),
+        "sec_text": "An application is only useful if it is available and trustworthy. I think about security and networking from the design stage, not as an afterthought.",
+        "flow_label": "The journey of a request", "flow_note": "Each layer protects the next one.",
+        "projects_label": "Projects", "projects_h2": ("What I build", "for you."),
+        "tag_live": "Live", "tag_done": "Delivered", "tag_concept": "Sample project", "view_site": "Visit the site", "view_code": "View the code",
+        "process_label": "Method", "process_h2": ("How we work", "together."),
+        "exp_label": "Background", "exp_h2": ("Experience", "and education."), "langs_label": "Languages",
+        "contact_label": "Contact", "contact_h2": ("Your project starts", "with a message."),
+        "contact_text": "Describe your idea in a few lines. I'll get back to you with concrete next steps, no strings attached.",
+        "whatsapp": "WhatsApp", "email": "Email", "call": "Phone", "based": "Based in",
+        "save_contact": "Save my contact", "copy_email": "Copy email", "copied": "Copied!",
+        "form_title": "Write to me", "f_name": "Your name", "f_name_ph": "e.g. Marie Kabongo",
+        "f_email": "Your email", "f_email_ph": "you@example.com", "f_type": "Project type",
+        "types": ["Website", "Mobile app", "Web app", "API / server", "Network / infrastructure", "Security audit", "Other"],
+        "f_msg": "Your message", "f_msg_ph": "Describe your idea in a few lines…",
+        "send": "Send message", "send_wa": "Write on WhatsApp",
+        "err_fields": "Please enter your name, a valid email and your message.",
+        "sending": "Sending…", "sent_ok": "Thank you! Your message is on its way. I'll reply very soon.",
+        "sent_err": "Sending failed. Please reach me directly on WhatsApp or by email.",
+        "mail_opening": "Opening your mail app…", "wa_opening": "Opening WhatsApp…",
+        "wa_intro": "Hello Jacob, I'm {nom}. Project: {type}.",
+        "rights": "All rights reserved", "back_top": "Back to top",
+        "cv_file": "/cv-en.pdf",
+    },
+    "a_propos": [
+        "My name is Jacob. A civil engineer in computer engineering trained at the Polytechnic Faculty, I build complete digital products: the screen you touch, the server that answers, the network that ties it all together and the security that protects your data.",
+        "My engineering training gives me a method: understand the real need, pick the simplest solution that will last, then deliver it cleanly. No needless jargon, no bad surprises at the end.",
+        "I work from Kinshasa with clients and teams wherever there is a connection. I think mobile first, because that is how your users will find you.",
+    ],
+    "orbite": [("globe", "Web"), ("android", "Android"), ("apple", "iOS"), ("network", "Networks"), ("shield", "Security")],
+    "citation": "A product that feels simple to use is almost always the result of complicated work behind the scenes.",
+    "atouts": [
+        ("layers", "Engineer's mindset", "Solid architecture, clean code, built to evolve."),
+        ("user", "One point of contact", "Web, mobile, network and security: nobody else to coordinate."),
+        ("rocket", "Delivered online", "Your product is deployed, tested and usable on day one."),
+        ("life", "Support after launch", "Fixes, new features and advice: I stay reachable."),
+    ],
+    "services": [
+        ("globe", "Websites and web apps", "Showcase, management platform, dashboard or shop: fast, secure and beautiful on every screen."),
+        ("phone", "Android and iOS apps", "Native or cross-platform apps that feel smooth, with notifications and offline mode."),
+        ("server", "APIs and databases", "A reliable server that connects your apps, authenticates your users and protects your data."),
+        ("shield", "Cybersecurity", "Securing applications and APIs, basic penetration testing, server hardening and good practices for your teams."),
+        ("network", "Computer networks", "Design and setup of local networks, addressing, routing, VLANs, firewalls and VPNs for a company or a school."),
+        ("rocket", "Deployment and maintenance", "Hosting, domain name, HTTPS, backups and updates: everything runs without you thinking about it."),
+    ],
+    "competences": [
+        ("dev", "layout", "Web, front end", ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React", "Angular", "Next.js", "Tailwind CSS", "Responsive design"]),
+        ("dev", "code", "Web, back end", ["Python", "Flask", "Django", "FastAPI", "Node.js", "NestJS", "Express", "REST APIs", "JWT authentication"]),
+        ("dev", "phone", "Mobile", ["Android (Kotlin)", "Jetpack Compose", "iOS (Swift)", "SwiftUI", "Flutter (Dart)", "React Native", "Play Store and App Store publishing"]),
+        ("secu", "shield", "Cybersecurity", ["OWASP Top 10", "Encryption, TLS and HTTPS", "JWT and OAuth2 authentication", "API hardening", "Password hashing", "Penetration testing (basics)", "Kali Linux, Nmap, Burp Suite", "Backups and disaster recovery"]),
+        ("secu", "network", "Networking", ["OSI and TCP/IP models", "IP addressing and subnetting", "Routing and switching", "VLANs", "DNS, DHCP and NAT", "Firewalls and VPNs", "Wireshark", "Cisco Packet Tracer"]),
+        ("ops", "db", "Data", ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "Redis", "Relational database design"]),
+        ("ops", "cloud", "Deployment", ["Git and GitHub", "Docker", "Postman", "VS Code", "CI/CD", "Linux", "Nginx", "Render, Railway, Vercel", "Monitoring and logs"]),
+        ("ops", "cog", "Engineering", ["Complex problem solving", "Algorithms", "Object-oriented programming", "Software design and architecture", "UML", "Testing and quality", "Agile method"]),
+    ],
+    "qualites": ["Problem solving", "Autonomy", "Clear communication", "Team spirit", "Rigour", "Technical curiosity", "Meeting deadlines"],
+    "securite": {
+        "flux": [
+            ("phone", "Client", "Browser or mobile app"),
+            ("lock", "HTTPS / TLS", "Encrypted transport"),
+            ("shield", "Firewall", "Filtering and rate limiting"),
+            ("key", "API", "Authentication and roles"),
+            ("db", "Data", "Encrypted and backed up"),
+        ],
+        "pratiques": [
+            ("key", "Controlled access", "Strong authentication, roles and permissions, sessions that expire."),
+            ("lock", "Protected data", "Encryption in transit and at rest, hashed passwords, secrets kept out of the code."),
+            ("network", "Segmented network", "Separate zones, VLANs, strict firewall rules and remote access through a VPN."),
+            ("eye", "Monitoring", "Logs, alerts and tested backups, so problems are caught before users notice."),
+        ],
+    },
+    "processus": [
+        ("Listen", "We clarify your need, your users and your priorities."),
+        ("Design", "Mockups and architecture agreed before any code is written."),
+        ("Build", "Regular deliveries: you watch the product take shape."),
+        ("Launch", "Testing, deployment and a proper handover for a calm start."),
+        ("Support", "Maintenance and new features for as long as your project lives."),
+    ],
+    "experiences": [
+        ("2024-2025", "Full Stack Developer", "UniAdmin",
+         "Design and development of a complete university management platform: student enrolment, grade reports, academic results, timetables and course management.",
+         ["React, Node.js and PostgreSQL", "Interactive dashboards for administrators and teachers"]),
+        ("2023-2024", "Front-end Developer", "WINSHASA",
+         "Design of an Angular interface that lets network engineers send photos in real time, check their daily tasks and contact suppliers.",
+         ["Angular and real time", "A field tool built for network engineers"]),
+        ("2024-2025", "Bachelor's degree in Electrical and Computer Engineering", "University of Kinshasa",
+         "Engineering training: software engineering, algorithms, networks, security, databases and systems design.",
+         ["Software engineering and architecture", "Networks and systems security"]),
+        ("2023", "Complete certificate to become a full stack developer", "Udemy, online",
+         "A full course in web and mobile development and frameworks.",
+         ["Web and mobile development and frameworks"]),
+    ],
+    "langues": ["French", "English", "Lingala", "Swahili"],
+    "cv": {"profil": "Profile", "contact": "Contact", "competences": "Skills", "langues": "Languages",
+           "experiences": "Experience and education", "projets": "Projects",
+           "resume": "Experienced full stack developer with 4 years of expertise in designing and optimising scalable web and mobile applications. Specialised in modern technologies (React, Angular, Node.js, Python), with a solid grounding in computer networks and cybersecurity. Passionate about Agile methodologies, I have contributed to collaborative projects by delivering clean code, rigorous testing and real-time deliveries."},
+},
+}
