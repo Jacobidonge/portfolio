@@ -18,7 +18,7 @@ PROFIL = {
     "github": "",
     "linkedin": "",
     "facebook": "",
-    "site_url": "",  # votre adresse finale, ex. https://jacob-idonge.onrender.com
+    "site_url": "https://jacob-idonge.onrender.com",  # votre adresse finale, ex. https://jacob-idonge.onrender.com
 }
 
 ACCROCHE_TITRE = "J'ai une idée ?"
